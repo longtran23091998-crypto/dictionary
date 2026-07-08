@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Từ điển Anh - Việt Đơn Giản</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; }
+        input, button { padding: 10px; font-size: 16px; margin: 5px; }
+        #result { margin-top: 20px; font-size: 18px; font-weight: bold; color: blue; }
+    </style>
+</head>
+<body>
+
+    <h3>TỪ ĐIỂN ANH - VIỆT</h3>
+    <input type="text" id="txtSearch" placeholder="Nhập từ tiếng Anh... (apple, banana, orange)">
+    <button onclick="translateWord()">Tra cứu</button>
+    
+    <div id="result"></div>
+
+    <script>
+        // Mảng 1: Lưu từ tiếng Anh
+        const arrEng = ["apple", "banana", "orange", "computer", "hello"];
+        
+        // Mảng 2: Lưu từ tiếng Việt tương ứng theo đúng vị trí index
+        const arrVie = ["quả táo", "quả chuối", "quả cam", "máy tính", "xin chào"];
+    function translateWord() {
+            // 1. Lấy giá trị từ ô input và chuyển về chữ thường để tra cứu cho chuẩn
+            let keyword = document.getElementById("txtSearch").value.trim().toLowerCase();
+            let resultDiv = document.getElementById("result");
+            
+            // Biến dùng để đánh dấu xem có tìm thấy từ hay không (Cờ hiệu - Flag)
+            let indexFound = -1; 
+
+            // 2. Chạy vòng lặp duyệt qua mảng tiếng Anh để tìm vị trí
+            for (let i = 0; i < arrEng.length; i++) {
+                if (arrEng[i] === keyword) {
+                    indexFound = i; // Lưu lại vị trí tìm thấy
+                    break;          // Tìm thấy rồi thì dừng vòng lặp ngay cho tiết kiệm pin
+                }
+            }
+
+            // 3. Kiểm tra kết quả sau khi vòng lặp kết thúc
+            if (indexFound !== -1) {
+                // Nếu indexFound thay đổi (khác -1), nghĩa là đã tìm thấy
+                let tiengViet = arrVie[indexFound]; // Bốc nghĩa tiếng Việt ở cùng vị trí ra
+                resultDiv.innerHTML = `Nghĩa của từ "${keyword}" là: ${tiengViet}`;
+            } else {
+                // Nếu duyệt hết mảng mà indexFound vẫn bằng -1 -> Không có từ này
+                resultDiv.innerHTML = "❌ Không tìm thấy từ này trong từ điển!";
+            }
+        }
+    </script>
+</body>
+</html>
